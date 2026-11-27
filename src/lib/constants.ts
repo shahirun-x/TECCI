@@ -78,31 +78,70 @@ export const HOME_NAV_LINKS = [
   { label: "Contact", id: "contact" },
 ];
 
+// Single source of truth for project figures. Every component, FAQ answer,
+// metadata string and JSON-LD block formats from these — never retype a
+// figure as a literal elsewhere.
+export const formatIN = (n: number) => n.toLocaleString("en-IN");
+
+export const FIGURES = {
+  siteAreaAcres: 5.4,
+  totalBuiltUpSqft: 750000,
+  blockASqft: 290000,
+  // TODO(client): Block B and leasable area held pending client confirmation.
+  blockBSqft: 325000,
+  leasableSqft: 650000,
+  basement1Sqft: 63648,
+  basement2Sqft: 53067,
+  floorPlateSqft: 35000,
+  yearOfCommencement: 2008,
+  kvaPerFloor: 180,
+  liftsPerBlock: 6,
+  overheadTankLitres: 50000,
+  undergroundSumpLitres: 900000,
+};
+
+export const PARKING = [
+  { label: "Basement 1", cars: 290 },
+  { label: "Basement 2", cars: 310 },
+  { label: "VIP", cars: 25 },
+  { label: "Stilt", cars: 180 },
+];
+
+export const TOTAL_PARKING = PARKING.reduce((sum, p) => sum + p.cars, 0);
+export const TOTAL_LIFTS = FIGURES.liftsPerBlock * 2;
+export const PARKING_BREAKDOWN = PARKING.map((p) => `${p.label} ${p.cars}`).join(" · ");
+
+export const ENERGY_SOURCES = [
+  { label: "Grid", detail: "TNEB HT supply" },
+  { label: "Solar", detail: "Green power procured from outside sources" },
+  { label: "Wind", detail: "Procurement under evaluation" },
+];
+
 export const KEY_STATS = [
-  { value: 1000000, suffix: " sq.ft.", label: "Total Built-up Area", prefix: "" },
+  { value: FIGURES.totalBuiltUpSqft, suffix: " sq.ft.", label: "Total Built-up Area", prefix: "" },
   { value: 2, suffix: "", label: "Blocks — Eastern & Western", prefix: "" },
-  { value: 11, suffix: "", label: "Levels per Block", prefix: "" },
-  { value: 35000, suffix: " sq.ft.", label: "Per Floor Plate", prefix: "" },
+  { value: TOTAL_PARKING, suffix: "", label: "Car Parks", prefix: "" },
+  { value: FIGURES.floorPlateSqft, suffix: " sq.ft.", label: "Per Floor Plate", prefix: "" },
   { value: 100, suffix: "%", label: "Power Backup", prefix: "" },
 ];
 
 // Hero overlay stat blocks
 export const HERO_STATS = [
-  { number: "10,00,000", unit: "sq.ft", label: "Total Built-up Area" },
+  { number: formatIN(FIGURES.totalBuiltUpSqft), unit: "sq.ft", label: "Total Built-up Area" },
   { number: "2", unit: "Blocks", label: "Eastern & Western" },
-  { number: "11", unit: "Levels", label: "2B + G + 8 Per Block" },
+  { number: formatIN(TOTAL_PARKING), unit: "Car Parks", label: "B1 · B2 · VIP · Stilt" },
   { number: "LEED", unit: "Silver", label: "USGBC Certified" },
 ];
 
 // Key Statistics grid (section 2)
 export const KEY_STATISTICS = [
-  { number: "2006–2009", unit: "", label: "Year of Commencement" },
-  { number: "5", unit: "acres", label: "Site Area" },
-  { number: "10,00,000", unit: "sq.ft", label: "Total Built-up" },
-  { number: "6,50,000", unit: "sq.ft", label: "Leasable Area" },
-  { number: "3,25,000", unit: "sq.ft", label: "Block A" },
-  { number: "3,25,000", unit: "sq.ft", label: "Block B" },
-  { number: "35,000", unit: "sq.ft", label: "Floor Plate" },
+  { number: String(FIGURES.yearOfCommencement), unit: "", label: "Year of Commencement" },
+  { number: String(FIGURES.siteAreaAcres), unit: "acres", label: "Site Area" },
+  { number: formatIN(FIGURES.totalBuiltUpSqft), unit: "sq.ft", label: "Total Built-up" },
+  { number: formatIN(FIGURES.leasableSqft), unit: "sq.ft", label: "Leasable Area" },
+  { number: formatIN(FIGURES.blockASqft), unit: "sq.ft", label: "Block A" },
+  { number: formatIN(FIGURES.blockBSqft), unit: "sq.ft", label: "Block B" },
+  { number: formatIN(FIGURES.floorPlateSqft), unit: "sq.ft", label: "Floor Plate" },
   { number: "6+", unit: "MNCs", label: "Major Tenants" },
 ];
 
@@ -153,7 +192,6 @@ export const PUBLIC_TRANSPORT = [
 
 export const ANCHOR_TENANTS = [
   { name: "Cactus Corporate Coworking", note: "Anchor Tenant — occupies Block B (multiple floors) + Block A 4th Floor", logo: "/images/tenants/cactus.png" },
-  { name: "Vestas Technology R&D Chennai", note: "Block A 8th Floor + Block B 8th Floor", logo: "/images/tenants/vestas.png" },
   { name: "Savista", note: "Block A 2nd Floor + Block B 2nd Floor (formerly e4e Healthcare)", logo: "/images/tenants/savista.png" },
   { name: "Altruist Technologies", note: "Block A 3rd Floor + Block B 3rd Floor", logo: "/images/tenants/altruist.png" },
   { name: "Conserve Solutions", note: "Block A 7th Floor + Block B 6th Floor", logo: "/images/tenants/conserve.png" },
@@ -171,14 +209,19 @@ export const OTHER_TENANTS = [
 
 export const PREVIOUS_TENANTS = [
   { name: "Accenture", logo: "/images/tenants/accenture.png" },
+  { name: "Vestas Technology R&D Chennai", logo: "/images/tenants/vestas.png" },
+  { name: "Walmart", logo: "/images/tenants/walmart.png" },
 ];
 
 export const CACTUS_SUBTENANTS = [
   { name: "Wipro", logo: "/images/tenants/wipro.png" },
-  { name: "Walmart", logo: "/images/tenants/walmart.png" },
   { name: "Royal Enfield", logo: "/images/tenants/royal enfield.png" },
   { name: "PixStone Images", logo: "/images/tenants/pixstone.png" },
   { name: "SysArc (A CSI Company)", logo: "/images/tenants/sysarc.png" },
+  // Logo files pending — the letter-badge fallback renders until they land.
+  { name: "Quality AI", logo: "/images/tenants/quality-ai.png" },
+  { name: "Moder", logo: "/images/tenants/moder.png" },
+  { name: "SEY", logo: "/images/tenants/sey.png" },
 ];
 
 export const DESIGN_FEATURES = [
@@ -216,14 +259,14 @@ export const DESIGN_FEATURES = [
     image: "/images/gallery/campus-shot.png",
     icon: "Trees",
     title: "Landscaped Campus",
-    description: "5 acres of thoughtfully planned grounds with palm-lined driveways, ornamental gardens, and generous setbacks from OMR — an urban campus, not just a building.",
+    description: `${FIGURES.siteAreaAcres} acres of thoughtfully planned grounds with palm-lined driveways, ornamental gardens, and generous setbacks from OMR — an urban campus, not just a building.`,
   },
 ];
 
 export const SPEC_CATEGORIES = [
   {
     title: "Electrical",
-    items: ["3.2 MVA HT connection per block from TNEB", "Transformers: 1,600 KVA × 2 per block", "300–350 KVA per floor capacity"],
+    items: ["3.2 MVA HT connection per block from TNEB", "Transformers: 1,600 KVA × 2 per block", `${FIGURES.kvaPerFloor} kVA per floor`],
   },
   {
     title: "Power Backup",
@@ -244,8 +287,8 @@ export const SPEC_CATEGORIES = [
   {
     title: "Water & Sewage",
     items: [
-      "9,00,000 litre underground storage sump",
-      "25,000 litre overhead tank",
+      `${formatIN(FIGURES.undergroundSumpLitres)} litre underground storage sump`,
+      `${formatIN(FIGURES.overheadTankLitres)} litre overhead tank`,
       "On-site Water Treatment Plant",
       "On-site Sewage Treatment Plant (green-building compliant)",
     ],
@@ -253,6 +296,10 @@ export const SPEC_CATEGORIES = [
   {
     title: "Fire Safety",
     items: ["Ring main hydrant system", "Smoke detectors + automatic sprinklers on all floors", "Fire alarms on every floor", "Dedicated fire exits", "Grundfos & Kirloskar emergency pumps in basement"],
+  },
+  {
+    title: "Energy",
+    items: ENERGY_SOURCES.map((e) => `${e.label}: ${e.detail}`),
   },
 ];
 
@@ -296,11 +343,15 @@ export const AMENITY_CATEGORIES = [
   },
 ];
 
-export const SUSTAINABILITY_AMENITIES = [
+export const SUSTAINABILITY_AMENITIES: {
+  name: string;
+  icon: string;
+  note?: string;
+  lines?: { label: string; detail: string }[];
+}[] = [
   { name: "LEED Silver Certified", icon: "Award", note: "USGBC Core & Shell" },
-  { name: "Rainwater Harvesting", icon: "CloudRain", note: "9,00,000L storage sump" },
-  { name: "Rooftop Solar", icon: "Sun", note: "300 KW installation in progress" },
-  { name: "Wind Energy Procurement", icon: "Wind", note: "Under evaluation for reduced grid dependency" },
+  { name: "Rainwater Harvesting", icon: "CloudRain", note: `${formatIN(FIGURES.undergroundSumpLitres)}L storage sump` },
+  { name: "Energy Sources", icon: "Sun", lines: ENERGY_SOURCES },
   { name: "Sewage Treatment Plant", icon: "Recycle", note: "Green-building compliant" },
   { name: "Flood-Resilient Design", icon: "Shield", note: "Ground raised 1.5m+ — no basement flooding in Chennai's historic floods" },
 ];
@@ -363,13 +414,11 @@ export const STRUCTURAL_SPECS = [
   },
   {
     title: "Lifts",
-    detail:
-      "Mitsubishi Electric — 13 lifts total: 5 passenger lifts per block (20-person capacity, 1.75 m/sec) plus 1 dedicated service lift per block (1 metric ton).",
+    detail: `Mitsubishi Electric — ${TOTAL_LIFTS} lifts total, ${FIGURES.liftsPerBlock} per block.`,
   },
   {
     title: "Car Parks",
-    detail:
-      "750 car parks across 2 basements, ground and stilt levels — adequate parking ratio for premium Grade A occupancy.",
+    detail: `${formatIN(TOTAL_PARKING)} car parks: ${PARKING_BREAKDOWN}.`,
   },
 ];
 
@@ -380,7 +429,11 @@ export const TECHNICAL_SPECS = [
   },
   {
     title: "Power",
-    detail: "2 × 1,600 KVA transformers per block, delivering 300–350 KVA per floor.",
+    detail: `2 × 1,600 KVA transformers per block, delivering ${FIGURES.kvaPerFloor} kVA per floor.`,
+  },
+  {
+    title: "Energy Sources",
+    detail: ENERGY_SOURCES.map((e) => `${e.label}: ${e.detail}.`).join(" "),
   },
   {
     title: "Generators",
@@ -399,8 +452,7 @@ export const TECHNICAL_SPECS = [
 export const OPERATIONAL_SPECS = [
   {
     title: "Water",
-    detail:
-      "9,00,000-litre underground sump plus a 25,000-litre overhead tank, supported by an on-site Water Treatment Plant and Sewage Treatment Plant (green-building compliant).",
+    detail: `${formatIN(FIGURES.undergroundSumpLitres)}-litre underground sump plus a ${formatIN(FIGURES.overheadTankLitres)}-litre overhead tank, supported by an on-site Water Treatment Plant and Sewage Treatment Plant (green-building compliant).`,
   },
   {
     title: "Fire Safety",
@@ -410,26 +462,27 @@ export const OPERATIONAL_SPECS = [
     title: "Energy Management System",
     detail: "EMS with dedicated energy metering per tenant/occupant. Centralized control for HVAC, lighting, security, and fire systems.",
   },
-  {
-    title: "Toilets",
-    detail:
-      "Male: 8 EWCs + 6 urinals per floor. Female: 10 EWCs per floor. Handicap-accessible: 1 EWC per floor.",
-  },
 ];
 
+export const FLOOR_PLATE_LINE = `${formatIN(FIGURES.floorPlateSqft)} sq.ft floor plates, sub-divisible to tenant requirements.`;
+
 export const PROJECT_SUMMARY = [
-  { spec: "Site Area", value: "5 acres" },
-  { spec: "Total Built-up", value: "10,00,000 sq.ft (incl. car park)" },
-  { spec: "Leasable Area", value: "6,50,000 sq.ft (3,25,000 per block)" },
-  { spec: "Car Park Area", value: "2,60,000 sq.ft — 750 car parks" },
-  { spec: "Levels", value: "2B + G + Stilt + 8 Upper (11 per block)" },
-  { spec: "Floor Plates", value: "35,000 sq.ft each" },
+  { spec: "Site Area", value: `${FIGURES.siteAreaAcres} acres` },
+  { spec: "Basement 1", value: `${formatIN(FIGURES.basement1Sqft)} sq.ft` },
+  { spec: "Basement 2", value: `${formatIN(FIGURES.basement2Sqft)} sq.ft` },
+  { spec: "Total Built-up", value: `${formatIN(FIGURES.totalBuiltUpSqft)} sq.ft` },
+  { spec: "Leasable Area", value: `${formatIN(FIGURES.leasableSqft)} sq.ft` },
+  { spec: "Block A", value: `${formatIN(FIGURES.blockASqft)} sq.ft` },
+  { spec: "Block B", value: `${formatIN(FIGURES.blockBSqft)} sq.ft` },
+  // TODO(client): car park area (sq.ft) held — figures don't reconcile.
+  { spec: "Car Parks", value: `${formatIN(TOTAL_PARKING)} (${PARKING_BREAKDOWN})` },
+  { spec: "Floor Plates", value: FLOOR_PLATE_LINE },
   { spec: "Ceiling Height", value: "3,750mm clear" },
   { spec: "Grid Size", value: "Min 10.5 meters" },
   { spec: "Air Conditioning", value: "Central (Carrier)" },
   { spec: "Power Backup", value: "100% — 72-hour fuel capacity" },
-  { spec: "Lifts", value: "13 Mitsubishi Electric (5 passenger + 1 service per block)" },
-  { spec: "Electrical", value: "3.2 MVA HT per block (TNEB)" },
+  { spec: "Lifts", value: `${TOTAL_LIFTS} Mitsubishi Electric (${FIGURES.liftsPerBlock} per block)` },
+  { spec: "Electrical", value: `3.2 MVA HT per block (TNEB) · ${FIGURES.kvaPerFloor} kVA per floor` },
   { spec: "Sustainability", value: "LEED Silver Certified (USGBC)" },
 ];
 
@@ -450,7 +503,7 @@ export const GALLERY = [
   { id: "lobby", src: "/images/gallery/lobby.png", alt: "TECCI Park main lobby with marble finishes and premium interiors", category: "interior", caption: "Main Lobby" },
   { id: "interior", src: "/images/gallery/interior.png", alt: "Empty 35,000 sq.ft floor plate ready for tenant fit-out", category: "interior", caption: "Floor Plate Interior" },
   { id: "terrace", src: "/images/gallery/terrace.png", alt: "Rooftop terrace and breakout area with Chennai skyline views", category: "amenities", caption: "Rooftop Terrace" },
-  { id: "parking", src: "/images/gallery/parking.png", alt: "Multi-level basement parking with 750 car park capacity", category: "amenities", caption: "Basement Parking" },
+  { id: "parking", src: "/images/gallery/parking.png", alt: `Basement parking at TECCI Park — part of ${formatIN(TOTAL_PARKING)} car parks on site`, category: "amenities", caption: "Basement Parking" },
   { id: "landscape", src: "/images/gallery/landscape.png", alt: "Landscaped grounds with palm-lined driveways and gardens", category: "amenities", caption: "Landscaped Campus" },
   { id: "amenities", src: "/images/gallery/amenities.png", alt: "Food court and amenity space at TECCI Park", category: "amenities", caption: "Food Court" },
   { id: "campus-shot", src: "/images/gallery/campus-shot.png", alt: "Aerial view of TECCI Park campus in golden hour showing the full property", category: "aerial", caption: "Aerial View" },
@@ -459,7 +512,7 @@ export const GALLERY = [
 export const FAQ_ITEMS = [
   {
     question: "What is TECCI Park?",
-    answer: "TECCI Park is Chennai's premier LEED Silver certified Grade A IT Park spanning 10 lakh sq.ft on OMR (Rajiv Gandhi Salai), Sholinganallur. Developed by the Buhari Group with 6.5 lakh sq.ft of premium leasable office space across two flagship blocks.",
+    answer: `TECCI Park is Chennai's premier LEED Silver certified Grade A IT Park on a ${FIGURES.siteAreaAcres}-acre site on OMR (Rajiv Gandhi Salai), Sholinganallur, with ${formatIN(FIGURES.totalBuiltUpSqft)} sq.ft of total built-up area. Developed by the Buhari Group with ${formatIN(FIGURES.leasableSqft)} sq.ft of premium leasable office space across two flagship blocks.`,
   },
   {
     question: "Where is TECCI Park located?",
@@ -479,11 +532,11 @@ export const FAQ_ITEMS = [
   },
   {
     question: "What is the floor plate size at TECCI Park?",
-    answer: "Each floor at TECCI Park has a 35,000 sq.ft floor plate with 3,750mm clear ceiling height and 10.5m minimum grid size.",
+    answer: `Each floor at TECCI Park has a ${formatIN(FIGURES.floorPlateSqft)} sq.ft floor plate, sub-divisible to tenant requirements, with 3,750mm clear ceiling height and 10.5m minimum grid size.`,
   },
   {
     question: "How much parking is available at TECCI Park?",
-    answer: "TECCI Park provides 750 car parks distributed across 2 basements, ground level, and stilt across both blocks.",
+    answer: `TECCI Park provides ${formatIN(TOTAL_PARKING)} car parks: ${PARKING.map((p) => `${p.label} ${p.cars}`).join(", ")}.`,
   },
   {
     question: "What power backup does TECCI Park have?",
@@ -491,7 +544,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: "Who are the major tenants at TECCI Park?",
-    answer: "Major tenants include Vestas Technology R&D, Savista, Cactus Corporate Coworking (with sub-tenants including Wipro, Walmart, and Royal Enfield), Altruist Technologies, Conserve Solutions, and other leading enterprises.",
+    answer: "Major tenants include Savista, Cactus Corporate Coworking (with sub-tenants including Wipro, Royal Enfield, Quality AI, Moder, and SEY), Altruist Technologies, Conserve Solutions, and other leading enterprises.",
   },
   {
     question: "How do I lease office space at TECCI Park?",

@@ -2,12 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Building2, Handshake, Clock } from "lucide-react";
+import { FLOOR_PLATE_LINE } from "@/lib/constants";
 
 const INFO_CARDS = [
   {
     icon: Building2,
     title: "Flexible Floor Plates",
-    body: "35,000 sq.ft floor plates, subdivisible per requirement",
+    body: FLOOR_PLATE_LINE,
   },
   {
     icon: Handshake,

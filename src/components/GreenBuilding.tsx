@@ -1,21 +1,19 @@
 "use client";
 
-import { Award, CloudRain, Sun, Wind, Recycle, Shield, type LucideIcon } from "lucide-react";
-import { SUSTAINABILITY_AMENITIES } from "@/lib/constants";
+import { Award, CloudRain, Sun, Recycle, Shield, type LucideIcon } from "lucide-react";
+import { FIGURES, SUSTAINABILITY_AMENITIES } from "@/lib/constants";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const ICONS: Record<string, LucideIcon> = {
   Award,
   CloudRain,
   Sun,
-  Wind,
   Recycle,
   Shield,
 };
 
 const TIMELINE = [
-  { year: "2006", label: "Groundbreaking" },
-  { year: "2009", label: "Commissioning" },
+  { year: String(FIGURES.yearOfCommencement), label: "Commencement" },
   { year: "LEED", label: "Silver Certified" },
   { year: "Today", label: "Chennai's premier Grade A IT park" },
 ];
@@ -81,13 +79,25 @@ export default function GreenBuilding() {
             {SUSTAINABILITY_AMENITIES.map((item, i) => {
               const Icon = ICONS[item.icon];
               return (
-                <ScrollReveal key={item.name} delay={i * 0.1}>
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-lg lg:p-8">
-                    {Icon && <Icon className="h-8 w-8 text-emerald-400" strokeWidth={1.5} />}
-                    <h3 className="mt-4 text-lg font-semibold text-white">{item.name}</h3>
-                    <p className="mt-2 text-sm text-white/60">{item.note}</p>
-                  </div>
-                </ScrollReveal>
+                <div key={item.name} className={item.lines ? "sm:col-span-2 lg:col-span-1" : undefined}>
+                  <ScrollReveal delay={i * 0.1}>
+                    <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-lg lg:p-8">
+                      {Icon && <Icon className="h-8 w-8 text-emerald-400" strokeWidth={1.5} />}
+                      <h3 className="mt-4 text-lg font-semibold text-white">{item.name}</h3>
+                      {item.note && <p className="mt-2 text-sm text-white/60">{item.note}</p>}
+                      {item.lines && (
+                        <dl className="mt-3 space-y-1.5 text-sm">
+                          {item.lines.map((line) => (
+                            <div key={line.label} className="flex flex-wrap gap-x-2">
+                              <dt className="font-semibold text-emerald-400">{line.label}:</dt>
+                              <dd className="text-white/60">{line.detail}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                    </div>
+                  </ScrollReveal>
+                </div>
               );
             })}
           </div>

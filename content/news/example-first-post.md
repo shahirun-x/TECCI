@@ -20,6 +20,6 @@ The recertification validates ongoing sustainability practices across:
 
 ## Continuing commitment
 
-Our upcoming rooftop solar installation (300 KW capacity) and wind energy procurement will further reduce grid dependency and continue our carbon-conscious operations.
+Power is drawn from a TNEB HT grid supply, with green solar power procured from outside sources. Wind energy procurement is under evaluation.
 
 For more information about our sustainability practices, [visit our Approvals section](/#approvals).

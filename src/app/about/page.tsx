@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { LEADERSHIP } from "@/lib/constants";
+import { FIGURES, LEADERSHIP } from "@/lib/constants";
 import TeamCard from "@/components/TeamCard";
 import { FaLeaf, FaGem, FaHandshake, FaBuilding } from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "About TECCI Park & Buhari Group",
   description:
-    "TECCI Park is developed by the Buhari Group, a legacy Chennai enterprise. Designed by TEAM 3 Singapore and Eskay Designs India. Founded 2006-2009 as Chennai's premier LEED Silver IT park.",
+    `TECCI Park is developed by the Buhari Group, a legacy Chennai enterprise. Designed by TEAM 3 Singapore and Eskay Designs India. Chennai's premier LEED Silver IT park since ${FIGURES.yearOfCommencement}.`,
   alternates: { canonical: "https://www.teccipark.com/about" },
 };
 
@@ -41,8 +41,8 @@ export default function AboutPage() {
             with landmark developments across Chennai. Designed by TEAM 3
             (Singapore) in association with Eskay Designs (India), TECCI
             Park has stood as Chennai&rsquo;s premier LEED Silver certified
-            Grade A IT Park on the OMR corridor since its establishment in
-            2006&ndash;2009.
+            Grade A IT Park on the OMR corridor since its commencement in{" "}
+            {FIGURES.yearOfCommencement}.
           </p>
           <p className="mt-4 text-base leading-relaxed text-gray">
             Buhari Group was founded by the late BSA Rahman (B.S. Abdur

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTopButton from "@/components/BackToTopButton";
 import StructuredData from "@/components/StructuredData";
+import { FIGURES, formatIN } from "@/lib/constants";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | TECCI Park",
   },
   description:
-    "TECCI Park is Chennai's premier LEED Silver certified Grade A IT Park spanning 10 lakh sq.ft on OMR (Rajiv Gandhi Salai), Sholinganallur. Developed by Buhari Group with 6.5 lakh sq.ft of leasable premium office space across two flagship blocks. Home to Vestas, Savista, Cactus Coworking, and other leading enterprises.",
+    `TECCI Park is Chennai's premier LEED Silver certified Grade A IT Park on OMR (Rajiv Gandhi Salai), Sholinganallur, with ${formatIN(FIGURES.totalBuiltUpSqft)} sq.ft built-up on a ${FIGURES.siteAreaAcres}-acre site. Developed by Buhari Group with ${formatIN(FIGURES.leasableSqft)} sq.ft of leasable premium office space across two flagship blocks. Home to Savista, Cactus Coworking, and other leading enterprises.`,
   keywords: [
     "IT park Chennai",
     "Grade A office space OMR",
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     siteName: "TECCI Park",
     title: "TECCI Park — Chennai's Premier LEED Silver Certified Grade A IT Park",
     description:
-      "Chennai's only LEED Silver certified Grade A IT Park available for lease on OMR. 10 lakh sq.ft development with 6.5 lakh sq.ft premium leasable office space.",
+      `Chennai's only LEED Silver certified Grade A IT Park available for lease on OMR. ${formatIN(FIGURES.totalBuiltUpSqft)} sq.ft development with ${formatIN(FIGURES.leasableSqft)} sq.ft premium leasable office space.`,
     images: [
       {
         url: "/og-image.jpg",
@@ -79,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TECCI Park — Chennai's Premier LEED Silver Certified IT Park",
     description:
-      "Grade A IT Park on OMR, Chennai. LEED Silver certified. 6.5 lakh sq.ft leasable office space.",
+      `Grade A IT Park on OMR, Chennai. LEED Silver certified. ${formatIN(FIGURES.leasableSqft)} sq.ft leasable office space.`,
     images: ["/og-image.jpg"],
   },
   alternates: {

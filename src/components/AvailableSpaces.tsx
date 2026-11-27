@@ -58,9 +58,11 @@ function SpaceCard({ space, index }: { space: AvailableSpace; index: number }) {
 
         <div className="mt-2 flex items-center gap-4">
           <span className="text-2xl font-bold text-navy">{space.size}</span>
-          <span className="rounded-full bg-navy/5 px-3 py-1 text-xs uppercase tracking-wider text-navy/70">
-            {space.condition}
-          </span>
+          {space.condition && (
+            <span className="rounded-full bg-navy/5 px-3 py-1 text-xs uppercase tracking-wider text-navy/70">
+              {space.condition}
+            </span>
+          )}
         </div>
 
         {space.description && (
@@ -74,17 +76,19 @@ function SpaceCard({ space, index }: { space: AvailableSpace; index: number }) {
             Owner Contact
           </p>
           <p className="mt-2 font-semibold text-navy">{space.ownerName}</p>
-          <a
-            href={`tel:${space.ownerPhone}`}
-            className="mt-3 flex w-full items-center gap-2 rounded-lg bg-navy px-4 py-3 text-white transition-colors hover:bg-purple"
-          >
-            <Phone className="h-4 w-4" />
-            {space.ownerPhone}
-          </a>
+          {space.ownerPhone && (
+            <a
+              href={`tel:${space.ownerPhone.replace(/[^+\d]/g, "")}`}
+              className="mt-3 flex w-full items-center gap-2 rounded-lg bg-navy px-4 py-3 text-white transition-colors hover:bg-purple"
+            >
+              <Phone className="h-4 w-4" />
+              {space.ownerPhone}
+            </a>
+          )}
           {space.ownerEmail && (
             <a
               href={`mailto:${space.ownerEmail}`}
-              className="mt-2 inline-flex items-center gap-2 text-sm text-navy/60 transition-colors hover:text-purple"
+              className={`${space.ownerPhone ? "mt-2" : "mt-3"} inline-flex items-center gap-2 text-sm text-navy/60 transition-colors hover:text-purple`}
             >
               <Mail className="h-3 w-3" />
               {space.ownerEmail}

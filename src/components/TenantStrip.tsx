@@ -93,16 +93,14 @@ function useMarqueeDrag() {
   return { trackRef, isDragging, dragHandlers };
 }
 
-// Logo images to be added to public/images/tenants/. Currently showing initial-letter fallback badges.
+// Logo images to be added to public/images/tenants/. Missing files show an initial-letter fallback badge.
 function TenantLogo({
   name,
   logo,
-  size = "h-16",
   className = "",
 }: {
   name: string;
   logo: string;
-  size?: string;
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
@@ -118,7 +116,7 @@ function TenantLogo({
 
   if (failed) {
     return (
-      <div className={`${size} aspect-square rounded-full bg-purple flex items-center justify-center ${className}`}>
+      <div className={`flex aspect-square h-full items-center justify-center rounded-full bg-purple ${className}`}>
         <span className="text-2xl font-bold text-white">{name.charAt(0)}</span>
       </div>
     );
@@ -131,24 +129,37 @@ function TenantLogo({
       src={logo}
       alt={`${name} logo`}
       loading="lazy"
-      className={`${size} w-auto object-contain ${className}`}
+      className={`max-h-full max-w-full object-contain ${className}`}
       onError={() => setFailed(true)}
       draggable={false}
     />
   );
 }
 
+type MarqueeTenant = TenantWithLogo & { highlight?: boolean };
+
+// One card size for every marquee row: the anchor row's original card
+// (208×128, 64px logo) scaled up ~20%. Logo sits in a fixed-height box,
+// centred, object-contain — so every logo reads at the same visual weight.
+function TenantCard({ tenant }: { tenant: MarqueeTenant }) {
+  return (
+    <div
+      className={`flex h-[154px] w-[250px] shrink-0 items-center justify-center rounded-2xl p-6 shadow-md ${
+        tenant.highlight ? "border border-emerald-200 bg-emerald-50" : "bg-white"
+      }`}
+    >
+      <div className="flex h-[77px] w-full items-center justify-center">
+        <TenantLogo name={tenant.name} logo={tenant.logo} />
+      </div>
+    </div>
+  );
+}
+
 function TenantMarquee({
   tenants,
-  cardSize,
-  logoSize,
-  gap,
   trackClass,
 }: {
-  tenants: TenantWithLogo[];
-  cardSize: string;
-  logoSize: string;
-  gap: string;
+  tenants: MarqueeTenant[];
   trackClass: "marquee-track" | "marquee-track-medium" | "marquee-track-slow";
 }) {
   const doubled = [...tenants, ...tenants];
@@ -159,16 +170,11 @@ function TenantMarquee({
       className={`relative overflow-hidden py-8 select-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
       {...dragHandlers}
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-cream to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-cream to-transparent" />
-      <div ref={trackRef} className={`flex w-max touch-pan-y ${gap} ${trackClass}`}>
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-cream to-transparent md:w-32" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-cream to-transparent md:w-32" />
+      <div ref={trackRef} className={`flex w-max items-center gap-10 touch-pan-y ${trackClass}`}>
         {doubled.map((tenant, i) => (
-          <div
-            key={`${tenant.name}-${i}`}
-            className={`flex shrink-0 ${cardSize} items-center justify-center rounded-2xl bg-white p-6 shadow-md`}
-          >
-            <TenantLogo name={tenant.name} logo={tenant.logo} size={logoSize} />
-          </div>
+          <TenantCard key={`${tenant.name}-${i}`} tenant={tenant} />
         ))}
       </div>
     </div>
@@ -176,39 +182,10 @@ function TenantMarquee({
 }
 
 const CACTUS = ANCHOR_TENANTS[0];
-const CACTUS_MARQUEE_ITEMS = [
-  { ...CACTUS, isParent: true },
-  ...CACTUS_SUBTENANTS.map((t) => ({ ...t, isParent: false })),
+const CACTUS_MARQUEE_ITEMS: MarqueeTenant[] = [
+  { ...CACTUS, highlight: true },
+  ...CACTUS_SUBTENANTS,
 ];
-
-function CactusMarquee() {
-  const doubled = [...CACTUS_MARQUEE_ITEMS, ...CACTUS_MARQUEE_ITEMS];
-  const { trackRef, isDragging, dragHandlers } = useMarqueeDrag();
-
-  return (
-    <div
-      className={`relative overflow-hidden py-8 select-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
-      {...dragHandlers}
-    >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-cream to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-cream to-transparent" />
-      <div ref={trackRef} className="marquee-track-medium flex w-max touch-pan-y gap-8">
-        {doubled.map((tenant, i) => (
-          <div
-            key={`${tenant.name}-${i}`}
-            className={`flex h-28 w-40 shrink-0 items-center justify-center rounded-2xl p-6 shadow-md ${
-              tenant.isParent
-                ? "border border-emerald-200 bg-emerald-50"
-                : "bg-white"
-            }`}
-          >
-            <TenantLogo name={tenant.name} logo={tenant.logo} size="h-12" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function TenantStrip() {
   return (
@@ -228,13 +205,7 @@ export default function TenantStrip() {
         </div>
 
         <div className="mt-8">
-          <TenantMarquee
-            tenants={ANCHOR_TENANTS}
-            cardSize="w-52 h-32"
-            logoSize="h-16"
-            gap="gap-16"
-            trackClass="marquee-track"
-          />
+          <TenantMarquee tenants={ANCHOR_TENANTS} trackClass="marquee-track" />
           <p className="mt-4 text-center text-sm uppercase tracking-widest text-navy/50">
             Anchor tenants
           </p>
@@ -247,7 +218,7 @@ export default function TenantStrip() {
           <p className="mx-auto mb-8 max-w-xl text-center text-navy/60">
             Global brands operating from Cactus coworking within TECCI Park
           </p>
-          <CactusMarquee />
+          <TenantMarquee tenants={CACTUS_MARQUEE_ITEMS} trackClass="marquee-track-medium" />
         </div>
 
         <div className="mt-16">
@@ -255,13 +226,7 @@ export default function TenantStrip() {
             Also at TECCI Park
           </p>
           <div className="mt-6">
-            <TenantMarquee
-              tenants={OTHER_TENANTS}
-              cardSize="w-40 h-24"
-              logoSize="h-10"
-              gap="gap-8"
-              trackClass="marquee-track-slow"
-            />
+            <TenantMarquee tenants={OTHER_TENANTS} trackClass="marquee-track-slow" />
           </div>
         </div>
 
@@ -270,19 +235,22 @@ export default function TenantStrip() {
             <p className="text-xs uppercase tracking-widest text-navy/40">
               Previously at TECCI Park
             </p>
-            {PREVIOUS_TENANTS.map((tenant) => (
-              <div
-                key={tenant.name}
-                className="group mx-auto mt-4 flex max-w-[200px] items-center justify-center rounded-xl bg-white p-6 shadow-sm"
-              >
-                <TenantLogo
-                  name={tenant.name}
-                  logo={tenant.logo}
-                  size="h-12"
-                  className="grayscale opacity-60 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
-                />
-              </div>
-            ))}
+            <div className="mx-auto mt-4 grid max-w-2xl grid-cols-3 gap-3 sm:gap-6">
+              {PREVIOUS_TENANTS.map((tenant) => (
+                <div
+                  key={tenant.name}
+                  className="group flex h-20 items-center justify-center rounded-xl bg-white p-3 shadow-sm sm:h-28 sm:p-6"
+                >
+                  <div className="flex h-10 w-full items-center justify-center sm:h-14">
+                    <TenantLogo
+                      name={tenant.name}
+                      logo={tenant.logo}
+                      className="grayscale opacity-60 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>

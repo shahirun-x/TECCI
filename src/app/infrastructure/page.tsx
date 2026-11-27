@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import InfraTab from "@/components/InfraTab";
-import { PROJECT_SUMMARY } from "@/lib/constants";
+import { FLOOR_PLATE_LINE, PROJECT_SUMMARY, TOTAL_PARKING, formatIN } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Infrastructure & Specifications",
   description:
-    "TECCI Park infrastructure: 3.2 MVA power per block, 72-hour Kirloskar-Cummins backup, Carrier HVAC, Mitsubishi Electric elevators, 750 car parks, LEED Silver certified green building.",
+    `TECCI Park infrastructure: 3.2 MVA power per block, 72-hour Kirloskar-Cummins backup, Carrier HVAC, Mitsubishi Electric elevators, ${formatIN(TOTAL_PARKING)} car parks, LEED Silver certified green building.`,
   alternates: { canonical: "https://www.teccipark.com/infrastructure" },
 };
 
@@ -38,6 +38,10 @@ export default function InfrastructurePage() {
           <h2 className="text-2xl font-semibold text-navy sm:text-3xl">
             Project Summary
           </h2>
+          <p className="mt-3 max-w-2xl text-base text-navy/70">
+            <span className="font-semibold text-navy">Flexible floor plates:</span>{" "}
+            {FLOOR_PLATE_LINE}
+          </p>
           <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-white">
             <table className="w-full text-left text-sm">
               <tbody>

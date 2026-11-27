@@ -1,4 +1,4 @@
-import { CONTACT, LEADERSHIP, SOCIAL_LINKS } from "@/lib/constants";
+import { CONTACT, LEADERSHIP, SOCIAL_LINKS, FIGURES, TOTAL_PARKING, formatIN } from "@/lib/constants";
 import { getActiveListings } from "@/lib/data/available-spaces";
 
 const ADDRESS = {
@@ -34,7 +34,7 @@ const organization = {
   logo: "https://www.teccipark.com/images/tecci-logo.jpg",
   description:
     "Chennai's premier LEED Silver certified Grade A IT Park developed by Buhari Group",
-  foundingDate: "2006",
+  foundingDate: String(FIGURES.yearOfCommencement),
   parentOrganization: {
     "@type": "Organization",
     name: "Buhari Group",
@@ -83,7 +83,7 @@ const place = {
     { "@type": "LocationFeatureSpecification", name: "24/7 CCTV Surveillance", value: true },
     { "@type": "LocationFeatureSpecification", name: "Central Air Conditioning", value: true },
     { "@type": "LocationFeatureSpecification", name: "Multi-Level Car Parking", value: true },
-    { "@type": "LocationFeatureSpecification", name: "750 Car Parks", value: true },
+    { "@type": "LocationFeatureSpecification", name: `${formatIN(TOTAL_PARKING)} Car Parks`, value: true },
     { "@type": "LocationFeatureSpecification", name: "Mitsubishi Electric Elevators", value: true },
   ],
   publicAccess: true,
@@ -115,7 +115,7 @@ const listings = getActiveListings().map((space) => ({
   "@context": "https://schema.org",
   "@type": "RealEstateListing",
   name: `${space.block} — ${space.floor}`,
-  description: space.description || `${space.size} ${space.condition} office space at TECCI Park`,
+  description: space.description || `${space.size}${space.condition ? ` ${space.condition}` : ""} office space at TECCI Park`,
   url: "https://www.teccipark.com/#available-spaces",
   floorSize: {
     "@type": "QuantitativeValue",
@@ -127,7 +127,8 @@ const listings = getActiveListings().map((space) => ({
   provider: {
     "@type": "Person",
     name: space.ownerName,
-    telephone: space.ownerPhone,
+    ...(space.ownerPhone && { telephone: space.ownerPhone }),
+    ...(space.ownerEmail && { email: space.ownerEmail }),
   },
 }));
 

@@ -19,11 +19,11 @@ export type AvailableSpace = {
   block: "Block A" | "Block B";
   floor: string; // e.g. "7th Floor", "Ground Floor"
   size: string; // e.g. "35,000 sq.ft" — always include unit
-  condition: "Warm Shell" | "Bare Shell" | "Furnished" | "Fitted Out";
+  condition?: "Warm Shell" | "Bare Shell" | "Furnished" | "Fitted Out";
   availability: "Immediate" | "Coming Soon";
   availabilityDate?: string; // e.g. "Q1 2027" — only if not Immediate
   ownerName: string;
-  ownerPhone: string;
+  ownerPhone?: string; // optional — call button renders only when present
   ownerEmail?: string;
   description?: string; // optional short highlight
   photos?: string[]; // optional array of image paths, e.g. ["/images/spaces/a-7-1.jpg"]
@@ -32,34 +32,17 @@ export type AvailableSpace = {
 };
 
 export const AVAILABLE_SPACES: AvailableSpace[] = [
-  // Example placeholder entries — replace/remove as real listings come in
   {
-    id: "block-a-7th-floor",
+    id: "block-a-8th-floor",
     block: "Block A",
-    floor: "7th Floor",
-    size: "35,000 sq.ft",
-    condition: "Warm Shell",
-    availability: "Immediate",
-    ownerName: "Owner Name Placeholder",
-    ownerPhone: "+91 XXXXX XXXXX",
-    ownerEmail: "owner@example.com",
-    description: "Full-floor availability with panoramic OMR views. Corner unit with wraparound glazing.",
-    isActive: true,
-    postedDate: "2026-08-19",
-  },
-  {
-    id: "block-b-3rd-floor",
-    block: "Block B",
-    floor: "3rd Floor",
+    floor: "8th Floor",
     size: "17,500 sq.ft",
-    condition: "Bare Shell",
-    availability: "Coming Soon",
-    availabilityDate: "Q1 2027",
-    ownerName: "Owner Name Placeholder",
-    ownerPhone: "+91 XXXXX XXXXX",
-    description: "Half-floor with dedicated entrance. Fit-out flexibility for tenant customization.",
+    availability: "Immediate",
+    ownerName: "Mr. Shabbir",
+    ownerEmail: "lukman@lukman.in",
+    description: "Office space on the 8th floor of Block A. Contact the owner directly for viewings and lease terms.",
     isActive: true,
-    postedDate: "2026-08-15",
+    postedDate: "2026-11-27",
   },
 ];
 

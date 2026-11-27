@@ -22,6 +22,7 @@ export type AvailableSpace = {
   condition?: "Warm Shell" | "Bare Shell" | "Furnished" | "Fitted Out";
   availability: "Immediate" | "Coming Soon";
   availabilityDate?: string; // e.g. "Q1 2027" — only if not Immediate
+  ownerCompany?: string; // optional — listing-level only, shown above the contact name
   ownerName: string;
   ownerPhone?: string; // optional — call button renders only when present
   ownerEmail?: string;
@@ -38,7 +39,9 @@ export const AVAILABLE_SPACES: AvailableSpace[] = [
     floor: "8th Floor",
     size: "17,500 sq.ft",
     availability: "Immediate",
+    ownerCompany: "Shapoorji Pallonji Group",
     ownerName: "Mr. Shabbir",
+    ownerPhone: "+91 99406 78652",
     ownerEmail: "lukman@lukman.in",
     description: "Office space on the 8th floor of Block A. Contact the owner directly for viewings and lease terms.",
     isActive: true,

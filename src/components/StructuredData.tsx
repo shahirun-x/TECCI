@@ -10,15 +10,6 @@ const ADDRESS = {
   addressCountry: "IN",
 };
 
-const CORPORATE_ADDRESS = {
-  "@type": "PostalAddress",
-  streetAddress: `${CONTACT.corporateAddress.line1}, ${CONTACT.corporateAddress.line2}`,
-  addressLocality: "Chennai",
-  addressRegion: "Tamil Nadu",
-  postalCode: "600006",
-  addressCountry: "IN",
-};
-
 const GEO = {
   "@type": "GeoCoordinates",
   latitude: CONTACT.coordinates.lat,
@@ -39,7 +30,7 @@ const organization = {
     "@type": "Organization",
     name: "Buhari Group",
   },
-  address: [ADDRESS, CORPORATE_ADDRESS],
+  address: ADDRESS,
   contactPoint: {
     "@type": "ContactPoint",
     telephone: CONTACT.phone,
@@ -129,6 +120,9 @@ const listings = getActiveListings().map((space) => ({
     name: space.ownerName,
     ...(space.ownerPhone && { telephone: space.ownerPhone }),
     ...(space.ownerEmail && { email: space.ownerEmail }),
+    ...(space.ownerCompany && {
+      worksFor: { "@type": "Organization", name: space.ownerCompany },
+    }),
   },
 }));
 

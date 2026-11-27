@@ -172,7 +172,7 @@ function TenantMarquee({
     >
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-cream to-transparent md:w-32" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-cream to-transparent md:w-32" />
-      <div ref={trackRef} className={`flex w-max items-center gap-10 touch-pan-y ${trackClass}`}>
+      <div ref={trackRef} className={`flex w-max items-center gap-10 pr-10 touch-pan-y ${trackClass}`}>
         {doubled.map((tenant, i) => (
           <TenantCard key={`${tenant.name}-${i}`} tenant={tenant} />
         ))}

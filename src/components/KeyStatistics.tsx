@@ -61,7 +61,7 @@ export default function KeyStatistics() {
 
             <p className="mt-8 text-base leading-relaxed text-navy/70">
               TECCI Park is a Grade A commercial development on
-              Chennai&rsquo;s premier OMR IT corridor, spanning {FIGURES.siteAreaAcres} acres with
+              Chennai&rsquo;s premier OMR IT corridor, spanning {`${FIGURES.siteAreaAcres} acres with`}{" "}
               two flagship blocks. Designed by TEAM 3 Singapore in association
               with Eskay Designs India, and developed by the Buhari Group
               &mdash; a legacy enterprise with landmark developments across

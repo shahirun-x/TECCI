@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InfraTab from "@/components/InfraTab";
+import SiteOrientation from "@/components/SiteOrientation";
 import { FLOOR_PLATE_LINE, PROJECT_SUMMARY, TOTAL_PARKING, formatIN } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -42,24 +43,27 @@ export default function InfrastructurePage() {
             <span className="font-semibold text-navy">Flexible floor plates:</span>{" "}
             {FLOOR_PLATE_LINE}
           </p>
-          <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-white">
-            <table className="w-full text-left text-sm">
-              <tbody>
-                {PROJECT_SUMMARY.map((row, i) => (
-                  <tr
-                    key={row.spec}
-                    className={i % 2 === 0 ? "bg-white" : "bg-cream/60"}
-                  >
-                    <td className="w-1/2 border-b border-border px-6 py-4 font-medium text-navy">
-                      {row.spec}
-                    </td>
-                    <td className="border-b border-border px-6 py-4 text-gray">
-                      {row.value}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-8 grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-start">
+            <div className="overflow-x-auto rounded-lg border border-border bg-white">
+              <table className="w-full text-left text-sm">
+                <tbody>
+                  {PROJECT_SUMMARY.map((row, i) => (
+                    <tr
+                      key={row.spec}
+                      className={i % 2 === 0 ? "bg-white" : "bg-cream/60"}
+                    >
+                      <td className="w-1/2 border-b border-border px-6 py-4 font-medium text-navy">
+                        {row.spec}
+                      </td>
+                      <td className="border-b border-border px-6 py-4 text-gray">
+                        {row.value}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <SiteOrientation />
           </div>
         </div>
       </section>

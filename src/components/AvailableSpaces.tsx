@@ -75,7 +75,12 @@ function SpaceCard({ space, index }: { space: AvailableSpace; index: number }) {
           <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600">
             Owner Contact
           </p>
-          <p className="mt-2 font-semibold text-navy">{space.ownerName}</p>
+          {space.ownerCompany && (
+            <p className="mt-2 text-sm font-medium text-navy/70">{space.ownerCompany}</p>
+          )}
+          <p className={`${space.ownerCompany ? "mt-0.5" : "mt-2"} font-semibold text-navy`}>
+            {space.ownerName}
+          </p>
           {space.ownerPhone && (
             <a
               href={`tel:${space.ownerPhone.replace(/[^+\d]/g, "")}`}

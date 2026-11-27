@@ -44,11 +44,6 @@ export const CONTACT = {
     line2: "Sholinganallur",
     city: "Chennai — 600 119",
   },
-  corporateAddress: {
-    line1: "Second Floor, Buhari Buildings",
-    line2: "4-Moores Road",
-    city: "Chennai — 600 006",
-  },
   phone: "+91 93602 26955",
   email: "info@teccipark.com",
   coordinates: { lat: 12.91018, lng: 80.228475 },
@@ -83,13 +78,16 @@ export const HOME_NAV_LINKS = [
 // figure as a literal elsewhere.
 export const formatIN = (n: number) => n.toLocaleString("en-IN");
 
+const BLOCK_A_SQFT = 290000;
+const BLOCK_B_SQFT = 309000;
+
 export const FIGURES = {
   siteAreaAcres: 5.4,
   totalBuiltUpSqft: 750000,
-  blockASqft: 290000,
-  // TODO(client): Block B and leasable area held pending client confirmation.
-  blockBSqft: 325000,
-  leasableSqft: 650000,
+  blockASqft: BLOCK_A_SQFT,
+  blockBSqft: BLOCK_B_SQFT,
+  // Leasable area is always derived — never hardcode the total.
+  leasableSqft: BLOCK_A_SQFT + BLOCK_B_SQFT,
   basement1Sqft: 63648,
   basement2Sqft: 53067,
   floorPlateSqft: 35000,
@@ -110,6 +108,11 @@ export const PARKING = [
 export const TOTAL_PARKING = PARKING.reduce((sum, p) => sum + p.cars, 0);
 export const TOTAL_LIFTS = FIGURES.liftsPerBlock * 2;
 export const PARKING_BREAKDOWN = PARKING.map((p) => `${p.label} ${p.cars}`).join(" · ");
+
+export const SITE_ORIENTATION = [
+  { block: "Block A", description: "Eastern block, north-facing" },
+  { block: "Block B", description: "Western block, west-facing" },
+];
 
 export const ENERGY_SOURCES = [
   { label: "Grid", detail: "TNEB HT supply" },
@@ -202,7 +205,7 @@ export const OTHER_TENANTS = [
   { name: "RapidData Technologies", floor: "Block A — 1st Floor", logo: "/images/tenants/rapid data.png" },
   { name: "Hirsch Secure", floor: "Block A — 5th Floor", logo: "/images/tenants/hirsch.png" },
   { name: "Pantheon", floor: "Block A — 6th Floor", logo: "/images/tenants/pantheon.png" },
-  { name: "Infrasoft Technologies", floor: "Block B — 1st Floor", logo: "/images/tenants/infrasoft.png" },
+  { name: "Kiya.ai", formerly: "formerly Infrasoft Technologies", floor: "Block B — 1st Floor", logo: "/images/tenants/kiya-ai.png" },
   { name: "AdminDroid (Adminware Software)", floor: "Block B — 5th Floor", logo: "/images/tenants/admin droid.png" },
   { name: "Yakkay Technologies", floor: "Block B — 7th Floor", logo: "/images/tenants/yakkay.png" },
 ];
@@ -419,6 +422,10 @@ export const STRUCTURAL_SPECS = [
   {
     title: "Car Parks",
     detail: `${formatIN(TOTAL_PARKING)} car parks: ${PARKING_BREAKDOWN}.`,
+  },
+  {
+    title: "Site Orientation",
+    detail: SITE_ORIENTATION.map((o) => `${o.block}: ${o.description}`).join(". ") + ".",
   },
 ];
 

@@ -40,22 +40,10 @@ export default function ContactPage() {
               <div className="flex gap-4">
                 <FaMapMarkerAlt className="mt-1 shrink-0 text-purple" />
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-navy/50">Site Address</p>
-                  <p className="mt-1 text-sm text-gray">
+                  <p className="text-sm text-gray">
                     {CONTACT.siteAddress.line1}, {CONTACT.siteAddress.line2}
                     <br />
                     {CONTACT.siteAddress.city}
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <FaMapMarkerAlt className="mt-1 shrink-0 text-purple" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-navy/50">Corporate Office</p>
-                  <p className="mt-1 text-sm text-gray">
-                    {CONTACT.corporateAddress.line1}, {CONTACT.corporateAddress.line2}
-                    <br />
-                    {CONTACT.corporateAddress.city}
                   </p>
                 </div>
               </div>

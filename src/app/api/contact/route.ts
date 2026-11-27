@@ -188,7 +188,7 @@ Submitted: ${submittedAt}
     <p style="font-size: 16px; line-height: 1.6;">Warm regards,<br><strong>The TECCI Park Team</strong></p>
 
     <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #eee; font-size: 12px; color: #999; text-align: center;">
-      <p style="margin: 0;">TECCI Park · New No. 173, Rajiv Gandhi Salai · Sholinganallur · Chennai 600 119</p>
+      <p style="margin: 0;">TECCI Park · New No. 173, Old No. 285, Rajiv Gandhi Salai · Sholinganallur · Chennai 600 119</p>
       <p style="margin: 4px 0 0 0;"><a href="https://www.teccipark.com" style="color: #999;">www.teccipark.com</a> · info@teccipark.com</p>
     </div>
   </div>
@@ -210,7 +210,7 @@ The TECCI Park Team
 
 ---
 TECCI Park
-New No. 173, Rajiv Gandhi Salai, Sholinganallur, Chennai 600 119
+New No. 173, Old No. 285, Rajiv Gandhi Salai, Sholinganallur, Chennai 600 119
 www.teccipark.com · info@teccipark.com
     `.trim();
 
